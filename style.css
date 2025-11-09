@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400&display=swap');
+
+:root {
+  --cl-violet: hsl(257, 40%, 49%);
+  --cl-magenta: hsl(300, 69%, 71%);
+  --cl-white: hsl(0, 100%, 98%);
+  
+  --ff-heading: 'Poppins', sans-serif;
+  --ff-body: 'Open Sans', sans-serif;
+  
+  --fs-heading:2.5rem;
+  --fs-body: 1rem;
+  
+  --fw-400: 400;
+  --fw-600: 600;
+  
+  --border-radius: 8px;
+  --width-desktop: 1200px;
+  --width-mobile: 375px;
+}
+
+/* reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  /* margin-inline: auto; */
+}
+
+button {
+  font: inherit;
+}
+
+/* layout */
+
+body {
+  font-family: var(--ff-body);
+  background-color: var(--cl-violet);
+  background-image: url(images/bg-desktop.svg);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: var(--cl-white);
+}
+
+.wrapper {
+  display: grid;
+  margin: 0 auto;
+  max-width: var(--width-desktop);
+  padding: 2rem;
+}
+
+.hero-container {
+  display: flex;
+  gap: 4rem;
+}
+
+.hero-section, .hero-content {
+  flex: 1;
+  max-width: 100%;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.logo {
+  margin-bottom: 3rem;
+  padding-left: 1.5rem;
+}
+.title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-600);
+  line-height: 1.2;
+}
+
+.description {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.button {
+  background-color: var(--cl-white);
+  color: var(--cl-violet);
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 0.75rem 2rem;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-600);
+  cursor: pointer;
+  width: fit-content;
+}
+
+.button:hover {
+  background-color: var(--cl-magenta);
+  color: var(--cl-white);
+}
+.social-links {
+    margin-left: auto;
+    margin-top: 3rem;
+    font-size: 2.5rem;
+}
+.social-links a {
+    color: var(--cl-white);
+    padding: 0 1rem;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--cl-magenta);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+@media (max-width: 730px) {
+  .wrapper {
+    max-width: var(--width-mobile);
+  }
+  .hero-container {
+    display: grid;
+    gap: 1.5rem;
+
+  }
+  h1 {
+    font-size: 1rem;
+  }
+  .button {
+    align-self: center;
+    padding: .75rem 5rem;
+  }
+}
